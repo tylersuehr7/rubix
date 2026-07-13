@@ -1,0 +1,65 @@
+# C++ conventions — Google-based, with snake_case identifiers.
+#
+# Project naming rules:
+#   1. Class/struct names      -> CamelCase
+#   2. Functions/methods       -> snake_case
+#   3. Variables/parameters    -> snake_case
+#   4. Private member variables-> snake_case with a trailing underscore: name_
+#
+# Categories not listed here (enums, type aliases, constants) keep their
+# existing Google-style casing (e.g. PieceType, Shape, kBlockScale) and are
+# intentionally left unenforced.
+#
+# Requires the `llvm` formula to run: `brew install llvm`, then:
+#   /opt/homebrew/opt/llvm/bin/clang-tidy -p build src/*.cpp
+Checks: >
+  -*,
+  readability-identifier-naming
+
+WarningsAsErrors: ''
+HeaderFilterRegex: 'src/.*'
+
+CheckOptions:
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.FunctionCase
+    value: lower_case
+  - key: readability-identifier-naming.MethodCase
+    value: lower_case
+  - key: readability-identifier-naming.VariableCase
+    value: lower_case
+  - key: readability-identifier-naming.LocalVariableCase
+    value: lower_case
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+  - key: readability-identifier-naming.MemberCase
+    value: lower_case
+  - key: readability-identifier-naming.PublicMemberSuffix
+    value: ''
+  - key: readability-identifier-naming.PrivateMemberCase
+    value: lower_case
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: '_'
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: '_'
+  # Constants keep Google's k-prefixed CamelCase (e.g. kBlockScale, kWidth).
+  # These must be set explicitly, otherwise constants fall through to the
+  # snake_case VariableCase rule above and get flagged.
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: CamelCase
+  - key: readability-identifier-naming.ConstexprVariablePrefix
+    value: 'k'
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: 'k'
+  - key: readability-identifier-naming.ClassConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.ClassConstantPrefix
+    value: 'k'
+  - key: readability-identifier-naming.StaticConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.StaticConstantPrefix
+    value: 'k'

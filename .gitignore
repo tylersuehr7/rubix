@@ -1,0 +1,8 @@
+/build/
+/compile_commands.json
+.cache/
+*.o
+.DS_Store
+
+# dev screenshots
+*.png
